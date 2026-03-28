@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Zalo PIN Unlocker</title>
+  <style>
+    body {
+      width: 250px;
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      text-align: center;
+      background-color: #f9f9f9;
+    }
+
+    h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: #0068ff;
+      font-size: 18px;
+    }
+
+    p {
+      color: #333;
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    button {
+      background-color: #0068ff;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      width: 100%;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #005ce6;
+    }
+
+    #status {
+      margin-top: 15px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+
+    .success {
+      color: #00a650;
+    }
+
+    .error {
+      color: #e53935;
+    }
+
+    .info {
+      color: #0068ff;
+    }
+
+    /* New styles for OTP & User List */
+    .result-title {
+      font-size: 14px;
+      color: #444;
+      margin: 15px 0 10px;
+      font-weight: 600;
+      text-align: left;
+    }
+
+    .pin-container {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .pin-box {
+      width: 40px;
+      height: 45px;
+      border: 2px solid #0068ff;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      color: #0068ff;
+      background-color: #e6f0ff;
+      box-shadow: 0 2px 4px rgba(0, 104, 255, 0.1);
+    }
+
+    .user-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+      text-align: left;
+      padding-right: 5px;
+    }
+
+    .user-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .user-list::-webkit-scrollbar-thumb {
+      background: #ccc;
+      border-radius: 5px;
+    }
+
+    .user-item {
+      display: flex;
+      align-items: center;
+      padding: 8px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    }
+
+    .user-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 18px;
+      object-fit: cover;
+      margin-right: 12px;
+      border: 1px solid #eee;
+    }
+
+    .user-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Donation UI */
+    .donation-box {
+      margin-top: 20px;
+      padding-top: 15px;
+      border-top: 1px dashed #ccc;
+      text-align: center;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .donation-box p {
+      margin: 0 0 10px 0;
+      font-weight: 600;
+      color: #e65100;
+      font-size: 13px;
+    }
+
+    .donation-box img {
+      width: 160px;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <h3>Zalo PIN Unlocker</h3>
+  <p>Nhấn nút bên dưới khi bạn đang ở trang chat.zalo.me để dò tìm mã PIN ẩn.</p>
+  <p><small style="color: #e53935;">Lưu ý: Đăng nhập Zalo Web trước khi sử dụng.</small></p>
+  <button id="unlock-btn">Dò Tìm Mã PIN</button>
+  <div id="status"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
